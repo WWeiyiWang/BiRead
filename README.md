@@ -1,12 +1,16 @@
 # BiRead
 
+[![一键下载最新版 BiRead](assets/download-biread.svg)](https://github.com/WWeiyiWang/BiRead/releases/download/v0.1.28-beta.33/BiRead-0.1.28-beta.33.xpi)
+
+**老用户请手动覆盖安装一次 beta.33。** 无需卸载旧版。首次启动后，保持 Zotero 自动检查和自动安装插件更新开启，后续兼容版本即可自动安装。
+
 **BiRead — Bilingual PDF Reader for Zotero**
 
 📖 **第一次使用？[从 GitHub 下载、安装到 Zotero，再到翻译与标注：保姆级中文教程](docs/GETTING_STARTED_ZH.md)**
 
 **GPT 设置：[BiRead 配置 GPT 教程](#biread-配置-gpt-教程)**
 
-**下载安装：[beta.32 XPI 安装包](https://github.com/WWeiyiWang/BiRead/releases/download/v0.1.28-beta.32/BiRead-0.1.28-beta.32.xpi) · [ZIP 备用包](https://github.com/WWeiyiWang/BiRead/releases/download/v0.1.28-beta.32/BiRead-0.1.28-beta.32-install.zip) · [版本说明](https://github.com/WWeiyiWang/BiRead/releases/tag/v0.1.28-beta.32)**
+**下载安装：[beta.33 XPI 安装包](https://github.com/WWeiyiWang/BiRead/releases/download/v0.1.28-beta.33/BiRead-0.1.28-beta.33.xpi) · [ZIP 备用包](https://github.com/WWeiyiWang/BiRead/releases/download/v0.1.28-beta.33/BiRead-0.1.28-beta.33-install.zip) · [版本说明](https://github.com/WWeiyiWang/BiRead/releases/tag/v0.1.28-beta.33)**
 
 请在电脑浏览器下载，在 Zotero **工具 → 插件 → 齿轮 → 从文件安装插件**中选择 `.xpi`。ZIP 备用包需先解压取出 XPI；不要下载 `Source code` 来安装。手机 Zotero 和浏览器 Connector 不能安装此插件。
 
@@ -29,7 +33,7 @@ PDF structure recognition is heuristic. Scanned PDFs without selectable text are
 
 - Desktop Zotero 8–11 is declared in the add-on manifest. Beta.32 includes Zotero 11 API adaptations. See the release notes for the exact versions and checks tested; this is not a claim that every PDF or operating system has been validated. Zotero 6/7 and mobile apps are not supported by this build.
 - A sentence-translation provider configured in Zotero’s Translate settings. Some providers work without an API key; others require credentials or a local service. Availability and pricing are controlled by the provider.
-- Windows, macOS, and Linux support have not been independently release-tested. Use the manual checklist before relying on BiRead.
+- The update flow was tested on Windows with Zotero 10 and 11. macOS and Linux were not tested for this release. Use the manual checklist before relying on BiRead.
 
 ## 本地模型中文教程
 
@@ -37,13 +41,13 @@ PDF structure recognition is heuristic. Scanned PDFs without selectable text are
 
 ## Installation
 
-1. Download the BiRead `.xpi` file attached to the [beta.32 release](https://github.com/WWeiyiWang/BiRead/releases/tag/v0.1.28-beta.32).
+1. Download the BiRead `.xpi` file attached to the [beta.33 release](https://github.com/WWeiyiWang/BiRead/releases/tag/v0.1.28-beta.33).
 2. In Zotero, open **Tools → Plugins**, choose the gear menu, then **Install Plugin From File…**.
 3. Select the downloaded `.xpi` and restart Zotero if it asks you to.
 
 ### 下载或安装遇到问题
 
-- **“与当前 Zotero 不兼容”**：先在“帮助 → 关于 Zotero”（macOS：Zotero → 关于 Zotero）查看版本。beta.31 的上限是 10.9.9，会被 Zotero 11 拒绝；请安装 beta.32。Zotero 6/7 用户需要先升级到受支持的桌面版本，不要通过修改文件后缀或强行绕过版本检查安装。
+- **“与当前 Zotero 不兼容”**：先在“帮助 → 关于 Zotero”（macOS：Zotero → 关于 Zotero）查看版本。beta.31 的上限是 10.9.9，会被 Zotero 11 拒绝；请安装 beta.33。Zotero 6/7 用户需要先升级到受支持的桌面版本，不要通过修改文件后缀或强行绕过版本检查安装。
 - **XPI 被浏览器当成扩展拦截**：使用上方 ZIP 备用包，解压后在 Zotero 内安装 XPI，不要安装到浏览器。
 - **GitHub 页面或附件加载失败**：使用电脑的系统浏览器打开上方直接下载链接，避免在社交软件内置浏览器里下载。ZIP 与 XPI 都托管在 GitHub；如果整个 GitHub 连接失败，ZIP 不会解决网络问题。
 - **仍然失败**：反馈 Zotero 版本、系统、下载的文件名，以及完整报错截图。不要发送 API 密钥或私人论文。
@@ -140,7 +144,13 @@ npm run test:bilingual
 npm run build
 ```
 
-`npm test` runs Zotero-based integration tests and may need a Zotero binary and test fixtures. Do not run live-provider tests with private PDFs or real paid credentials. Release automation and background updates are disabled pending a verified BiRead update feed. Install beta updates manually from the BiRead repository.
+`npm test` runs Zotero-based integration tests and may need a Zotero binary and test fixtures. Do not run live-provider tests with private PDFs or real paid credentials.
+
+### Plugin updates
+
+Beta.32 and earlier require one manual installation of beta.33 or later. On first startup the new version resets the old forced-off setting to the Zotero default. Subsequent changes to the plugin update preference are preserved. Automatic installation requires Zotero update checks and automatic plugin updates to be enabled.
+
+For maintainers, publish the tested XPI first. From `biread/`, run `node prepare-update.mjs` against the same build. Review and publish the generated root `update-beta.json` on main only after the public XPI matches. Confirm that the [live update feed](https://raw.githubusercontent.com/WWeiyiWang/BiRead/main/update-beta.json) serves the expected version and hash. Uploading a release alone does not change this feed.
 
 ## Contributing
 
