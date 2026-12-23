@@ -1,8 +1,8 @@
 # BiRead 保姆级教程：从 GitHub 下载，到 Zotero 双语阅读与标注
 
-**适用版本：BiRead 0.1.2-beta。**本文以 Windows 桌面版 Zotero 为例，按顺序操作即可，不需要懂代码，也不需要注册 BiRead 账号。
+**适用版本：BiRead 0.1.28-beta.32。**本文以 Windows 桌面版 Zotero 为例，按顺序操作即可，不需要懂代码，也不需要注册 BiRead 账号。
 
-> BiRead 仍是测试版。建议先用一篇不重要的论文试用，并保留 Zotero 数据备份。目前实际操作验证环境为 Windows x64 / Zotero 10.0.6；模型一键安装暂不支持 macOS、Linux 和 Windows ARM。手机端尚未实现。
+> BiRead 仍是测试版。建议先用一篇不重要的论文试用，并保留 Zotero 数据备份。目前实际操作验证环境为 Windows x64；具体测试版本见发布说明；模型一键安装暂不支持 macOS、Linux 和 Windows ARM。手机端尚未实现。
 
 ## 先分清三个东西
 
@@ -24,16 +24,20 @@
 
 ## 第二步：从 GitHub 下载正确的安装包
 
-1. 打开 [BiRead 发布页 Releases](https://github.com/WWeiyiWang/BiRead/releases)。**下载公开附件不需要登录 GitHub。**
-2. 找到 **v0.1.2-beta**。以后有新版时，优先看新版的发布说明。
+**直接下载：[XPI 安装包](https://github.com/WWeiyiWang/BiRead/releases/download/v0.1.28-beta.32/BiRead-0.1.28-beta.32.xpi)；如果浏览器拦截 XPI，用 [ZIP 备用包](https://github.com/WWeiyiWang/BiRead/releases/download/v0.1.28-beta.32/BiRead-0.1.28-beta.32-install.zip)，解压后取出 XPI。** 两者均托管于 GitHub，ZIP 不能解决 GitHub 本身连不上的问题。请用电脑浏览器下载，不要在手机 Zotero 或浏览器 Connector 中安装。
+
+本版声明支持桌面 Zotero 8–11。Zotero 11 不能安装最高版本限定为 10.9.9 的 beta.31，请使用 beta.32。Zotero 6/7 用户需要先升级；可在“帮助 → 关于 Zotero”（macOS：Zotero → 关于 Zotero）确认版本。仍失败时请反馈系统、Zotero 版本、下载文件名和完整报错，不要提供密钥或私人论文。
+
+1. 打开 [BiRead 发布页 Releases](https://github.com/WWeiyiWang/BiRead/releases/tag/v0.1.28-beta.32)。**下载公开附件不需要登录 GitHub。**
+2. 找到 **v0.1.28-beta.32**。以后有新版时，优先看新版的发布说明。
 3. 向下找到 **Assets**（附件列表）；如果折叠了，点击展开。
-4. 点击 **`BiRead-0.1.2-beta.xpi`** 下载到电脑，通常在“下载”文件夹。
+4. 点击 **`BiRead-0.1.28-beta.32.xpi`** 下载到电脑，通常在“下载”文件夹。
 
 请认准后缀 **`.xpi`**：
 
-- `BiRead-0.1.2-beta.xpi`：这是要安装的插件。
+- `BiRead-0.1.28-beta.32.xpi`：这是要安装的插件。
 - `Source code (zip)` / `Source code (tar.gz)`：这是源码，普通用户不用下载。
-- `SHA256SUMS-0.1.2-beta.txt`：用于核对文件的校验信息，不是安装包。
+- `SHA256SUMS-beta.32.txt`：用于核对文件的校验信息，不是安装包。
 
 不要点仓库首页的 **Code → Download ZIP** 来安装。下载后的 XPI **不用解压，也不用双击运行**；下一步从 Zotero 里选择它。不要把源码 ZIP 改后缀冒充 XPI。
 
@@ -43,7 +47,7 @@
 2. 点击顶部菜单 **工具（Tools）→ 插件（Plugins）**。
 3. 在插件管理页找到右上角 **齿轮按钮**。
 4. 选择 **从文件安装插件… / Install Plugin From File…**。
-5. 找到刚下载的 `BiRead-0.1.2-beta.xpi`，选中并打开。
+5. 找到刚下载的 `BiRead-0.1.28-beta.32.xpi`，选中并打开。
 6. 按 Zotero 的提示完成安装；若要求重启，重启 Zotero。
 7. 回到插件列表，确认出现 **BiRead — Bilingual PDF Reader for Zotero**，且处于启用状态。
 
@@ -176,14 +180,14 @@ public space → 公共空间
 
 | 遇到的问题 | 先做什么 |
 | --- | --- |
-| GitHub 下载的是 ZIP | 回 Releases → Assets，下载 `.xpi`；不要下载 Source code |
+| GitHub 下载的是 ZIP | `-install.zip` 是备用安装包，解压后使用其中的 XPI；`Source code` / `-source.zip` 是源码，不能直接安装 |
 | 提示插件不兼容或安装失败 | 确认文件是完整的 BiRead XPI，记录 Zotero 版本和报错；不要靠改后缀解决 |
 | 看不到 BILINGUAL | 确认 BiRead 已启用，PDF 是在 Zotero 内打开；按提示重启后重新打开 PDF |
 | 提示 Plugin was disabled | 到工具 → 插件确认 BiRead 状态；启用后重开 PDF，必要时重启 Zotero |
 | 译文一直出不来 | 检查所选翻译服务、目标语言、网络及必要的密钥；先关闭 ACADEMIC MODE，再点 Retry / Resume |
 | 超时、限流或额度不足 | 先暂停，降低并发；检查服务额度或稍后重试，不要连续反复点击 |
 | 模型装好了还是不能翻译正文 | 本地模型只做词组对齐；仍需配置正文翻译服务 |
-| 没有一键安装按钮 | 确认使用 0.1.2-beta 或更新版本，展开“显示设置” |
+| 没有一键安装按钮 | 确认使用 0.1.28-beta.32 或更新版本，展开“显示设置” |
 | 模型安装失败 | 检查磁盘、网络及平台，保留顶部报错后重试；其他系统暂不支持一键安装 |
 | 中文没有同步到英文或对应错误 | 用“绑定 / 重新关联词组”修正；先确认同一段两侧文本都已显示 |
 | 表格、图片或页眉排版不正常 | 回原 PDF 核对；复杂排版仍可能识别不完整 |
