@@ -3,9 +3,9 @@
     "biread@wweiyiwang.github.io": {
       "updates": [
         {
-          "version": "0.1.28-beta.32",
-          "update_link": "https://github.com/WWeiyiWang/BiRead/releases/download/v0.1.28-beta.32/BiRead-0.1.28-beta.32.xpi",
-          "update_hash": "sha512:5b61d8f7f962bf1c2ac1931b542eeed41ae9891f33fdb02fe0894b3e6fef3c474bea11eead914fac28e1329d6e401641038c070834cbf45b969f4cfa1bdde06d",
+          "version": "0.1.28-beta.33",
+          "update_link": "https://github.com/WWeiyiWang/BiRead/releases/download/v0.1.28-beta.33/BiRead-0.1.28-beta.33.xpi",
+          "update_hash": "sha512:1d35583cd6ce5e2d9e11d28caaba2ba0d031d17d5867bc2a0e913c02875d1e56d12c147f5f920e7d91759c8e4b6b2519834379899db008888c21a5111cf2aaac",
           "applications": {
             "zotero": {
               "strict_min_version": "8.0",
