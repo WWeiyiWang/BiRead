@@ -6,6 +6,10 @@
 
 **GPT 设置：[BiRead 配置 GPT 教程](#biread-配置-gpt-教程)**
 
+**下载安装：[beta.32 XPI 安装包](https://github.com/WWeiyiWang/BiRead/releases/download/v0.1.28-beta.32/BiRead-0.1.28-beta.32.xpi) · [ZIP 备用包](https://github.com/WWeiyiWang/BiRead/releases/download/v0.1.28-beta.32/BiRead-0.1.28-beta.32-install.zip) · [版本说明](https://github.com/WWeiyiWang/BiRead/releases/tag/v0.1.28-beta.32)**
+
+请在电脑浏览器下载，在 Zotero **工具 → 插件 → 齿轮 → 从文件安装插件**中选择 `.xpi`。ZIP 备用包需先解压取出 XPI；不要下载 `Source code` 来安装。手机 Zotero 和浏览器 Connector 不能安装此插件。
+
 BiRead adds bilingual reading to Zotero’s built-in PDF reader. It extracts selectable PDF text, organizes it into reading blocks, and translates those blocks with a translation provider configured in Zotero. You can read the original and translation side by side or use an immersive view, and create Zotero annotations from selected text.
 
 > **Beta:** BiRead is experimental. Expect bugs, layout differences, and breaking changes. Test it with a backup of your Zotero data before relying on it.
@@ -23,7 +27,7 @@ PDF structure recognition is heuristic. Scanned PDFs without selectable text are
 
 ## Requirements
 
-- Zotero 7.9.9–10.9.9 is declared in the add-on manifest. The development validation history reports testing on Zotero 9.0.6; compatibility across the whole declared range has not been verified.
+- Desktop Zotero 8–11 is declared in the add-on manifest. Beta.32 includes Zotero 11 API adaptations. See the release notes for the exact versions and checks tested; this is not a claim that every PDF or operating system has been validated. Zotero 6/7 and mobile apps are not supported by this build.
 - A sentence-translation provider configured in Zotero’s Translate settings. Some providers work without an API key; others require credentials or a local service. Availability and pricing are controlled by the provider.
 - Windows, macOS, and Linux support have not been independently release-tested. Use the manual checklist before relying on BiRead.
 
@@ -33,9 +37,16 @@ PDF structure recognition is heuristic. Scanned PDFs without selectable text are
 
 ## Installation
 
-1. Download the BiRead `.xpi` file attached to the [latest GitHub Release](https://github.com/WWeiyiWang/BiRead/releases).
+1. Download the BiRead `.xpi` file attached to the [beta.32 release](https://github.com/WWeiyiWang/BiRead/releases/tag/v0.1.28-beta.32).
 2. In Zotero, open **Tools → Plugins**, choose the gear menu, then **Install Plugin From File…**.
 3. Select the downloaded `.xpi` and restart Zotero if it asks you to.
+
+### 下载或安装遇到问题
+
+- **“与当前 Zotero 不兼容”**：先在“帮助 → 关于 Zotero”（macOS：Zotero → 关于 Zotero）查看版本。beta.31 的上限是 10.9.9，会被 Zotero 11 拒绝；请安装 beta.32。Zotero 6/7 用户需要先升级到受支持的桌面版本，不要通过修改文件后缀或强行绕过版本检查安装。
+- **XPI 被浏览器当成扩展拦截**：使用上方 ZIP 备用包，解压后在 Zotero 内安装 XPI，不要安装到浏览器。
+- **GitHub 页面或附件加载失败**：使用电脑的系统浏览器打开上方直接下载链接，避免在社交软件内置浏览器里下载。ZIP 与 XPI 都托管在 GitHub；如果整个 GitHub 连接失败，ZIP 不会解决网络问题。
+- **仍然失败**：反馈 Zotero 版本、系统、下载的文件名，以及完整报错截图。不要发送 API 密钥或私人论文。
 
 **Independent identity:** BiRead uses its own Zotero add-on ID and preference namespace. Installing it creates a separate Plugins entry and does not migrate or delete settings or credentials from Translate for Zotero. Provider credentials must be entered again in BiRead.
 
